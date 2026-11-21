@@ -189,10 +189,10 @@ fi
 
 # 18. Ollama models
 echo "---> Pulling Ollama models..."
-# Large downloads, so each pull is reported on its own.
+# Each pull is reported on its own; its progress goes to the terminal only.
 if have ollama; then
     for model in deepseek-r1:1.5b gemma3:1b qwen3-vl:4b; do
-        ollama pull "$model" || echo "!!! failed: $model"
+        ollama pull "$model" >&3 2>&4 || echo "!!! failed: $model"
     done
 else
     echo "!!! SKIPPED: ollama is not installed (step 1)."

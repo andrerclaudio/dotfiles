@@ -51,7 +51,6 @@ remove_unwanted_defaults() {
         "gnome-clocks"
         "gnome-connections"
         "gnome-contacts"
-        "gnome-extensions-app"
         "gnome-font-viewer"
         "gnome-logs"
         "gnome-maps"

@@ -22,7 +22,7 @@ start_logging() {
     LOG_FILE="$1"
     exec 3>&1 4>&2
     # The log gets each line's last redraw, without escape codes.
-    exec > >(tee >(sed -u 's/\r*$//; s/.*\r//; s/\x1b\[[0-9;?]*[a-zA-Z]//g' >>"$LOG_FILE"); wait $!) 2>&1
+    exec > >(tee >(sed -u 's/\r*$//; s/.*\r//; s/\x1b\[[0-9;?]*[a-zA-Z]//g; s/\x1b[()][A-Za-z0-9]//g' >>"$LOG_FILE"); wait $!) 2>&1
     TEE_PID=$!
     echo "---> Logging to $LOG_FILE"
 }
