@@ -220,28 +220,6 @@ install_flatpak_apps() {
     done
 }
 
-install_snap_apps() {
-    banner "Installing Snap apps"
-
-    local apps=(
-        "spotify"
-    )
-
-    # Unconfined snaps, such as IDEs, install only with --classic.
-    local classic_apps=(
-        "pycharm"
-    )
-
-    local app
-    sudo snap wait system seed.loaded
-    for app in "${apps[@]}"; do
-        sudo snap install "$app" || echo "!!! failed: $app"
-    done
-    for app in "${classic_apps[@]}"; do
-        sudo snap install --classic "$app" || echo "!!! failed: $app"
-    done
-}
-
 enable_syncthing() {
     banner "Enabling the Syncthing daemon"
 
@@ -262,7 +240,6 @@ enable_syncthing() {
 add_apps_repo
 install_dnf_packages
 install_flatpak_apps
-install_snap_apps
 enable_syncthing
 
 banner "Apps installed. Reboot, then continue the guide."

@@ -1,4 +1,4 @@
-# ——— PATHS & ENVIRONMENT ——————————————————————————————————————————————
+## Paths and environment
 # Allow trailing '#' comments at the prompt.
 setopt INTERACTIVE_COMMENTS
 
@@ -9,14 +9,14 @@ export BAT_THEME="gruvbox-dark"
 export EDITOR="nano"
 export VISUAL="$EDITOR"
 
-# Deduplicate PATH; prepend ~/.local/bin.
+# Remove duplicate PATH entries and put ~/.local/bin first.
 typeset -U path
 path=("$HOME/.local/bin" $path)
 
 # Rust/Cargo PATH setup.
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 
-# ——— OH-MY-ZSH CONFIGURATION ——————————————————————————————————————————
+## Oh My Zsh
 ZSH_THEME="agnoster"
 zstyle ':omz:update' mode auto
 HIST_STAMPS="dd.mm.yyyy"
@@ -29,14 +29,14 @@ plugins=(
   zsh-syntax-highlighting   # must stay last
 )
 
-# Load Oh My Zsh (guarded).
+# Load Oh My Zsh if it's installed.
 if [[ -r "$ZSH/oh-my-zsh.sh" ]]; then
     source "$ZSH/oh-my-zsh.sh"
 else
     print -u2 "oh-my-zsh not found at $ZSH; running a plain zsh."
 fi
 
-# ——— HISTORY SETTINGS —————————————————————————————————————————————————
+## History
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=1000000
 SAVEHIST=1000000
@@ -45,7 +45,7 @@ SAVEHIST=1000000
 setopt HIST_REDUCE_BLANKS       # strip extra whitespace
 setopt HIST_IGNORE_ALL_DUPS     # remove older duplicates
 
-# ——— ALIASES & FUNCTIONS ——————————————————————————————————————————————
+## Aliases and functions
 alias my-ip="ip -c -h -s addr"
 alias e="eza -lbhHigaUm --git --group-directories-first --icons=auto --color-scale=all --colour=auto"
 alias zoom="tree -shaCL 2 --du"
@@ -139,24 +139,17 @@ function update() {
         print -P "${skip} cliamp not installed"
     fi
 
-    print -P "${hdr}🦆 Yazi flavor${end}"
-    if (( $+commands[ya] )); then
-        ya pkg upgrade
-    else
-        print -P "${skip} ya not installed"
-    fi
-
     print -P "\n%F{green}%B✨ Update run finished.%b%f\n"
 }
 
-# ——— INITIALIZATIONS & TOOLS ——————————————————————————————————————————
+## Tools
 
-# Disk overview in each new top-level shell.
+# Show disks in each new terminal (not in nested shells).
 if [[ -o interactive && $SHLVL -eq 1 ]] && (( $+commands[dysk] )); then
     dysk -c label+default || true
 fi
 
-# atuin: enhanced shell history.
+# atuin: shell history.
 if [[ -f "$HOME/.atuin/bin/env" ]]; then
     source "$HOME/.atuin/bin/env"
 fi
@@ -164,13 +157,13 @@ if (( $+commands[atuin] )); then
     eval "$(atuin init zsh)"
 fi
 
-# zoxide: smarter cd, initialized last.
+# zoxide: replaces cd. Keep this block last.
 if (( $+commands[zoxide] )); then
     eval "$(zoxide init zsh --cmd cd)"
 fi
 
-# Auto-attach tmux on SSH login.
-if [[ -o interactive ]] && [[ -z "$TMUX" ]] && [[ -n "$SSH_CONNECTION" ]] \
-   && (( $+commands[tmux] )); then
-    tmux new-session -A -s "$USER"
-fi
+# Auto-attach tmux on SSH login. Off so zoxide stays last.
+# if [[ -o interactive ]] && [[ -z "$TMUX" ]] && [[ -n "$SSH_CONNECTION" ]] \
+#    && (( $+commands[tmux] )); then
+#     tmux new-session -A -s "$USER"
+# fi

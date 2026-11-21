@@ -54,7 +54,7 @@ stage_cleanup() {
     return 0
 }
 
-# One call per stage: refuse root, log, keep the sudo ticket alive, clean up.
+# One call per sudo stage: refuse root, log, keep the sudo ticket alive, clean up.
 init_stage() {
     require_non_root
     start_logging "$1"

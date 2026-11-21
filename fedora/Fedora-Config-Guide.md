@@ -16,7 +16,7 @@
           │ reboot
           ▼
   ┌────────────────────────────────────┐
-  │ apps.sh     DNF, Flatpak, Snap     │
+  │ apps.sh     DNF, Flatpak           │
   └────────────────────────────────────┘
           │ reboot
           ▼
@@ -28,12 +28,19 @@
           │
           ▼
   ┌────────────────────────────────────┐
-  │ extra.sh    tools, configs, grid   │──▶ tools/gnome_app_grid.sh
+  │ extra.sh    tools, configs         │
   └────────────────────────────────────┘
           │ reboot
           ▼
+  ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐
+  ╎ by hand:    Atuin                  ╎
+  ╎             Snap apps              ╎
+  └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘
+          │
+          ▼
   ┌────────────────────────────────────┐
-  │ desktop.sh  extensions, shortcuts  │
+  │ desktop.sh  extensions, shortcuts, │──▶ tools/gnome_app_grid.sh
+  │             grid                   │
   └────────────────────────────────────┘
           │ reboot
           ▼
@@ -67,7 +74,7 @@
     sudo reboot
     ```
 
-    *Installs apps from DNF, Flathub and Snap, then starts Syncthing.*
+    *Installs apps from DNF and Flathub, then starts Syncthing.*
 
     *The Flatpak stage installs one app at a time, printing `[n/total] <app-id>`.*
 
@@ -128,14 +135,22 @@
 
     *The first `distrobox enter` of each container takes a few minutes.*
 
-    *To undo the app grid layout:*
+7. Install Atuin:
 
     ```shell
-    cd ~/dotfiles/fedora
-    ../tools/gnome_app_grid.sh --revert
+    curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
     ```
 
-7. Run the Desktop script and restart. Use a terminal inside the GNOME
+    *Its setup then asks about history import and sync.*
+
+8. Install the Snap apps:
+
+    ```shell
+    sudo snap install spotify
+    sudo snap install pycharm --classic
+    ```
+
+9. Run the Desktop script and restart. Use a terminal inside the GNOME
    session, not SSH or a TTY:
 
     ```shell
@@ -173,7 +188,7 @@
 
     *Should print `524288`. If not, run `sudo sysctl --system`.*
 
-2. Install your preferred PWA applications.
+2. Install your preferred PWAs.
 
     *To list the Gmail PWA under Default Apps > Mail, run this, and again if
     Gmail drops out of that list:*

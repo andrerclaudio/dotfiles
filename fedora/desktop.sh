@@ -80,7 +80,7 @@ install_extensions() {
 # 'dconf dump /' format; unlisted keys stay as they are.
 set_fonts_and_icons() {
     banner "Setting the fonts and icon theme"
-    # The font comes from extra.sh step 4, the icons from step 8.
+    # The font comes from extra.sh step 4, the icons from step 7.
     dconf load / <<'EOF'
 [org/gnome/desktop/interface]
 document-font-name='JetBrainsMonoNL Nerd Font Mono 12'
@@ -146,10 +146,18 @@ set_snap_icons_style() {
     done
 }
 
+set_app_grid() {
+    banner "Laying out the GNOME app grid and dash"
+
+    # Last, after every app is installed.
+    bash "$SCRIPT_DIR/../tools/gnome_app_grid.sh" || echo "!!! App grid layout failed."
+}
+
 install_extensions
 set_fonts_and_icons
 set_shortcuts
 set_default_apps
 set_snap_icons_style
+set_app_grid
 
 banner "Desktop setup done. Reboot now."

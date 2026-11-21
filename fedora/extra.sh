@@ -26,7 +26,7 @@ clone() {
 
 # 1. Ollama
 echo "---> Installing Ollama..."
-# Needs sudo; NVIDIA machines need the driver first.
+# Needs sudo; Nvidia machines need the driver first.
 curl --proto '=https' --tlsv1.2 -fsSL https://ollama.com/install.sh | sh \
     || echo "!!! Ollama install failed."
 
@@ -86,15 +86,10 @@ if [[ -f "$HOME/.cargo/env" ]]; then
     cargo install --locked tock dysk pueue leaf-markdown-viewer \
         || echo "!!! cargo install failed."
 else
-    echo "!!! rustup failed, skipping cargo installs."
+    echo "!!! rustup failed; skipping the cargo installs."
 fi
 
-# 6. Atuin
-echo "---> Installing Atuin..."
-curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh \
-    || echo "!!! Atuin install failed."
-
-# 7. Eza Gruvbox theme
+# 6. Eza Gruvbox theme
 echo "---> Configuring the Eza Gruvbox theme..."
 # Link only on a good clone, so theme.yml never dangles.
 mkdir -p ~/.config/eza
@@ -104,7 +99,7 @@ else
     echo "!!! Eza themes clone failed; skipping the theme link."
 fi
 
-# 8. Gruvbox Plus icon pack
+# 7. Gruvbox Plus icon pack
 echo "---> Installing the Gruvbox icons..."
 # The clone stays in ~/.local/share; only its link goes in ~/.icons.
 ICON_SRC="$HOME/.local/share/gruvbox-plus-icon-pack"
@@ -115,33 +110,33 @@ else
     echo "!!! Gruvbox icons clone failed; skipping the icon link."
 fi
 
-# 9. Zed
+# 8. Zed
 echo "---> Installing Zed..."
 curl --proto '=https' --tlsv1.2 -fsSL https://zed.dev/install.sh | sh \
     || echo "!!! Zed install failed."
 
-# 10. Herdr
+# 9. Herdr
 echo "---> Installing Herdr..."
 curl --proto '=https' --tlsv1.2 -fsSL https://herdr.dev/install.sh | sh \
     || echo "!!! Herdr install failed."
 
-# 11. Antigravity CLI
+# 10. Antigravity CLI
 echo "---> Installing Antigravity CLI..."
 curl --proto '=https' --tlsv1.2 -fsSL https://antigravity.google/cli/install.sh | bash \
     || echo "!!! Antigravity CLI install failed."
 
-# 12. Claude Code CLI
+# 11. Claude Code CLI
 echo "---> Installing Claude Code CLI..."
 curl --proto '=https' --tlsv1.2 -fsSL https://claude.ai/install.sh | bash \
     || echo "!!! Claude Code CLI install failed."
 
-# 13. cliamp
+# 12. cliamp
 echo "---> Installing cliamp..."
 # Installs into ~/.local/bin, without root.
 curl --proto '=https' --tlsv1.2 -fsSL https://cliamp.stream/install.sh | sh \
     || echo "!!! cliamp install failed."
 
-# 14. Configs
+# 13. Configs
 echo "---> Copying configs into ~/.config..."
 # config/ mirrors ~/.config.
 if [[ -d "$REPO_ROOT/config" ]]; then
@@ -151,9 +146,9 @@ else
     echo "!!! SKIPPED: no config/ directory found at the repo root."
 fi
 
-# 15. Pueue daemon
+# 14. Pueue daemon
 echo "---> Enabling the Pueue daemon..."
-# Needs pueued (step 5) and its unit (step 14).
+# Needs pueued (step 5) and its unit (step 13).
 if have pueued; then
     systemctl --user daemon-reload
     systemctl --user enable --now pueued.service \
@@ -162,7 +157,7 @@ else
     echo "!!! SKIPPED: pueued is not installed (step 5)."
 fi
 
-# 16. Zsh config
+# 15. Zsh config
 echo "---> Installing ~/.zshrc..."
 # Replaces ~/.zshrc, keeping a differing one as ~/.zshrc.bak.
 if [[ -f "$REPO_ROOT/.zshrc" ]]; then
@@ -176,15 +171,15 @@ else
     echo "!!! SKIPPED: no .zshrc found at the repo root."
 fi
 
-# 17. TPM (Tmux Plugin Manager)
+# 16. TPM (Tmux Plugin Manager)
 echo "---> Installing the Tmux Plugin Manager..."
 # The path tmux.conf runs TPM from; plugins install with 'prefix + I'.
 clone https://github.com/tmux-plugins/tpm "$HOME/.config/tmux/plugins/tpm" \
     || echo "!!! TPM clone failed."
 
-# 18. Yazi flavor
+# 17. Yazi flavor
 echo "---> Installing the Yazi Gruvbox flavor..."
-# After step 14, which copies the theme.toml that selects this flavor.
+# After step 13, which copies the theme.toml that selects this flavor.
 if have ya; then
     ya pkg add bennyyip/gruvbox-dark \
         || echo "!!! Yazi flavor install failed."
@@ -192,7 +187,7 @@ else
     echo "!!! SKIPPED: yazi is not installed."
 fi
 
-# 19. Ollama models
+# 18. Ollama models
 echo "---> Pulling Ollama models..."
 # Large downloads, so each pull is reported on its own.
 if have ollama; then
@@ -203,7 +198,7 @@ else
     echo "!!! SKIPPED: ollama is not installed (step 1)."
 fi
 
-# 20. Distrobox containers
+# 19. Distrobox containers
 echo "---> Creating the Debian and Ubuntu containers..."
 # Each container gets its own home folder.
 DISTROBOX_HOMES="$HOME/Documents/Distrobox"
@@ -217,18 +212,9 @@ if have distrobox; then
             || echo "!!! failed: $1"
     }
     create_box Debian debian:latest
-    create_box Ubuntu ubuntu:24.04
+    create_box Ubuntu ubuntu:26.04
 else
     echo "!!! SKIPPED: distrobox is not installed."
 fi
 
-# 21. GNOME app grid and dash
-echo "---> Laying out the GNOME app grid and dash..."
-# Last, after every app is installed.
-if have dconf; then
-    bash "$REPO_ROOT/tools/gnome_app_grid.sh" || echo "!!! App grid layout failed."
-else
-    echo "!!! SKIPPED: dconf is not installed."
-fi
-
-banner "Extra tools and configs installed. Reboot, then run ./desktop.sh"
+banner "Extra tools and configs installed. Reboot, then continue the guide."

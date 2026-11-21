@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-# ------------------ Palettes (https://github.com/morhetz/gruvbox) ----------- #
+# Palettes (https://github.com/morhetz/gruvbox)
 DARK: dict[str, str] = {
     "bg": "282828",
     "red": "cc241d",
@@ -76,15 +76,15 @@ LIGHT: dict[str, str] = {
     "orange_alt": "d65d0e",
 }
 
-# ------------------------------ Image Size ---------------------------------- #
+# Image size
 SIZE_W: int = 1920
 SIZE_H: int = 1080
 
-# ------------------------------ Output -------------------------------------- #
+# Output
 OUT_DIR: Path = Path.home() / "Pictures" / "Solid"
 
 
-# ------------------------------ Helpers ------------------------------------- #
+# Helpers
 def normalize_hex(hex_str: str) -> str:
     """Normalize a hex color to 6 lowercase digits without '#'; raise ValueError if invalid."""
     s = hex_str.strip().lstrip("#").lower()
@@ -116,7 +116,7 @@ def generate_rect(hex6: str, size: tuple[int, int], out_dir: Path = OUT_DIR) -> 
     return out_path
 
 
-# ---------------------------------------------------------------------------- #
+# Main
 
 
 def main() -> None:

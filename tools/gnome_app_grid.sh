@@ -12,7 +12,7 @@ PRISTINE="$BACKUP_ROOT/gnome-app-grid-backup-pristine"
 # The only /org/gnome/shell/ keys this script writes.
 SHELL_KEYS=(favorite-apps app-picker-layout)
 
-# ------------------- the layout: Fedora-default and fedora/*.sh apps only
+## The layout: Fedora-default and guide-installed apps
 # One block per folder: id|name|apps; apps not installed are skipped.
 
 FOLDERS=(
@@ -127,7 +127,7 @@ DASH=(
     org.inkscape.Inkscape.desktop
 )
 
-# ------------------------------------------------------------------ plumbing
+## Plumbing
 
 DRY_RUN=0
 SEARCH_DIRS=(
