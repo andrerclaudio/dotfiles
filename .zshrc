@@ -104,11 +104,10 @@ function update() {
     fi
 
     print -P "${hdr}🚚 Cargo binaries${end}"
-    if (( $+commands[cargo] )); then
-        # Upgrades only what has a newer release; same list as extra.sh.
-        cargo install --locked tock dysk pueue leaf-markdown-viewer
+    if (( $+commands[cargo-install-update] )); then
+        cargo install-update -a
     else
-        print -P "${skip} cargo not installed"
+        print -P "${skip} cargo-update not installed"
     fi
 
     print -P "${hdr}🐑 Herdr${end}"
