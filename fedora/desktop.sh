@@ -146,6 +146,24 @@ set_snap_icons_style() {
     done
 }
 
+set_spotify_launcher() {
+    banner "Fixing Spotify's Alt+Tab icon"
+
+    # Spotify sets its window class late, so Alt+Tab shows a gear; the wrapper re-sends it.
+    local src="/var/lib/snapd/desktop/applications/spotify_spotify.desktop"
+    local launcher="$HOME/.local/share/applications/spotify_spotify.desktop"
+    local wrapper="$HOME/.local/bin/spotify-launch"
+
+    if [[ ! -f "$src" ]]; then
+        echo "!!! SKIPPED: the Spotify snap is not installed."
+        return
+    fi
+    [[ -f "$launcher" ]] || cp "$src" "$launcher"
+    install -Dm755 "$SCRIPT_DIR/../tools/spotify_launch.py" "$wrapper"
+    sed -i "s|^Exec=[^ ]*|Exec=$wrapper|" "$launcher"
+    echo "     $launcher now starts $wrapper"
+}
+
 set_app_grid() {
     banner "Laying out the GNOME app grid and dash"
 
@@ -158,6 +176,7 @@ set_fonts_and_icons
 set_shortcuts
 set_default_apps
 set_snap_icons_style
+set_spotify_launcher
 set_app_grid
 
 banner "Desktop setup done. Reboot now."
