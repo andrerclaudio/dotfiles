@@ -24,7 +24,6 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#458588'
 
 plugins=(
   git
-  autoupdate
   zsh-autosuggestions
   zsh-syntax-highlighting   # must stay last
 )
@@ -139,6 +138,21 @@ function update() {
     fi
 
     print -P "\n%F{green}%B✨ Update run finished.%b%f\n"
+}
+
+# Yocto build in the yocto:latest container.
+function ybuild() {
+    if (( $# < 1 )); then
+        print -u2 "usage: ybuild <build-dir> [bitbake args]"
+        return 1
+    fi
+    local dir=$1; shift
+    podman run -it --rm --name yocto-build --cpus=3 \
+        --userns=keep-id:uid=1000,gid=1000 --security-opt label=disable \
+        --hostname buildserver \
+        -v "$HOME/Yocto/:/home/builder/host" \
+        yocto:latest /bin/bash -lc \
+        "source layers/openembedded-core/oe-init-build-env $dir && bitbake ${*:-core-image-base}"
 }
 
 ## Tools

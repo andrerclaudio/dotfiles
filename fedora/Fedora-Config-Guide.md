@@ -11,7 +11,7 @@
           ▼
   ┌────────────────────────────────────┐
   │ core.sh     repos, upgrade, swap,  │──▶ tools/change_swap.sh
-  │             git, wallpapers        │──▶ tools/colors_solid.py
+  │             git, wallpapers        │──▶ tools/colors_gruv.py
   └────────────────────────────────────┘
           │ reboot
           ▼
@@ -40,7 +40,7 @@
           ▼
   ┌────────────────────────────────────┐
   │ desktop.sh  extensions, shortcuts, │──▶ tools/gnome_app_grid.sh
-  │             grid                   │
+  │             grid                   │──▶ tools/spotify_launch.py
   └────────────────────────────────────┘
           │ reboot
           ▼
@@ -61,10 +61,10 @@
 
     *Reboot so the `dialout` group membership this script grants takes effect.*
 
-    *It also creates a 16 GiB swap file at `/swapfile`, used once zram is full.*
+    *It also creates an 8 GiB swap file at `/swapfile`, used once zram is full.*
 
-    *And it writes one 1920x1080 PNG per Gruvbox color into `~/Pictures/Solid`
-    (`tools/colors_solid.py`), ready to pick as a wallpaper.*
+    *And it writes one 1920x1080 PNG per muted Gruvbox color into `~/Pictures/Gruv`
+    (`tools/colors_gruv.py`), ready to pick as a wallpaper.*
 
 2. Run the Apps script and restart:
 
@@ -127,7 +127,7 @@
     sudo reboot
     ```
 
-    *Only its first two steps use sudo.*
+    *Only its first step uses sudo.*
 
     *It replaces `~/.zshrc`, keeping the old one as `~/.zshrc.bak`.*
 
@@ -141,7 +141,8 @@
     curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
     ```
 
-    *Its setup then asks about history import and sync.*
+    *Its setup then asks about capture, search keys, agents, MCP, history
+    import and sync, and signs you in.*
 
 8. Install the Snap apps:
 
@@ -161,15 +162,9 @@
 
     *The extensions it installs start after the reboot, with default settings.*
 
-## Phase 2: Sign-ins and network settings
+## Phase 2: Network settings
 
-1. Sign in to Atuin:
-
-    ```shell
-    atuin login -u andrerc-outlook
-    ```
-
-2. Change the DNS addresses:
+1. Change the DNS addresses:
 
     Go to Wi-Fi settings, change DNS from automatic to manual, and add:
     - IPv4: `8.8.8.8, 8.8.4.4`

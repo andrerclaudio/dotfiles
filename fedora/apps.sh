@@ -15,7 +15,6 @@ add_apps_repo() {
     banner "Adding third-party repositories"
 
     # COPRs for packages Fedora doesn't ship.
-    sudo dnf copr enable -y dejan/lazygit
     sudo dnf copr enable -y scottames/ghostty
     sudo dnf copr enable -y lihaohong/yazi
 

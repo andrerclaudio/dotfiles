@@ -80,7 +80,7 @@ install_extensions() {
 # 'dconf dump /' format; unlisted keys stay as they are.
 set_fonts_and_icons() {
     banner "Setting the fonts and icon theme"
-    # The font comes from extra.sh step 4, the icons from step 7.
+    # Font from extra.sh step 2, icons from step 5.
     dconf load / <<'EOF'
 [org/gnome/desktop/interface]
 document-font-name='JetBrainsMonoNL Nerd Font Mono 12'
@@ -94,7 +94,7 @@ set_shortcuts() {
     banner "Setting keyboard shortcuts"
     dconf load / <<'EOF'
 [org/gnome/settings-daemon/plugins/media-keys]
-custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/']
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/']
 email=['<Super>e']
 www=['<Super>w']
 
@@ -105,11 +105,6 @@ name='VS Code'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1]
 binding='<Super>t'
-command='alacritty'
-name='Alacritty'
-
-[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2]
-binding='<Super>g'
 command='ghostty'
 name='Ghostty'
 EOF

@@ -68,6 +68,9 @@ remove_unwanted_defaults() {
     echo "---> Removing the packages and unused dependencies..."
     sudo dnf remove -y "${apps[@]}"
     sudo dnf autoremove -y
+
+    # Clear the LibreOffice group mark left behind.
+    sudo dnf group remove -y --no-packages libreoffice
 }
 
 install_flatpak_and_add_flathub() {
@@ -146,14 +149,14 @@ configure_git_credentials() {
     echo "---> Git configured."
 }
 
-generate_solid_wallpapers() {
-    banner "Writing the solid Gruvbox wallpapers"
+generate_wallpapers() {
+    banner "Writing the Gruvbox wallpapers"
 
     # Pillow draws the PNGs.
     sudo dnf install -y python3-pillow
 
     # Show only the summary line.
-    python3 "$REPO_ROOT/tools/colors_solid.py" | tail -n 1 \
+    python3 "$REPO_ROOT/tools/colors_gruv.py" | tail -n 1 \
         || echo "!!! Wallpaper generation failed; see $LOG_FILE."
 }
 
@@ -183,7 +186,7 @@ install_snapd
 tune_inotify_limit
 create_swap_file
 configure_git_credentials
-generate_solid_wallpapers
+generate_wallpapers
 add_serial_permissions
 
 banner "Core setup done. Reboot, then run ./apps.sh"

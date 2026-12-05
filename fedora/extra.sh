@@ -10,7 +10,7 @@ REPO_ROOT="$(dirname "$SCRIPT_DIR")"
 # shellcheck source=SCRIPTDIR/lib.sh
 source "$SCRIPT_DIR/lib.sh"
 
-# Only steps 1-2 get sudo.
+# Only step 1 gets sudo.
 init_stage "$HOME/fedora-setup-extra.log"
 
 banner "Installing extra tools and configs"
@@ -30,36 +30,13 @@ echo "---> Installing Ollama..."
 curl --proto '=https' --tlsv1.2 -fsSL https://ollama.com/install.sh | sh \
     || echo "!!! Ollama install failed."
 
-# 2. superfile
-echo "---> Installing superfile..."
-# Needs sudo for /usr/local/bin and exits 0 on failure, so check for spf.
-curl --proto '=https' --tlsv1.2 -fsSL https://superfile.dev/install.sh | bash
-have spf || [[ -x "$HOME/.local/bin/spf" ]] || echo "!!! superfile install failed."
-
 echo "---> Dropping sudo for the remaining steps..."
 drop_sudo
 
 # Later steps call binaries the earlier ones drop in these dirs.
 PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
-# 3. Zsh plugins
-echo "---> Installing Zsh plugins..."
-# oh-my-zsh.sh sets ZSH_CUSTOM without exporting it, so set it here too.
-ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
-
-if [[ -d "$HOME/.oh-my-zsh" ]]; then
-    mkdir -p "${ZSH_CUSTOM}/plugins"
-    clone https://github.com/zsh-users/zsh-autosuggestions.git "${ZSH_CUSTOM}/plugins/zsh-autosuggestions" \
-        || echo "!!! failed: zsh-autosuggestions"
-    clone https://github.com/zsh-users/zsh-syntax-highlighting.git "${ZSH_CUSTOM}/plugins/zsh-syntax-highlighting" \
-        || echo "!!! failed: zsh-syntax-highlighting"
-    clone https://github.com/TamCore/autoupdate-oh-my-zsh-plugins.git "${ZSH_CUSTOM}/plugins/autoupdate" \
-        || echo "!!! failed: autoupdate"
-else
-    echo "!!! SKIPPED: Oh My Zsh is not installed at ~/.oh-my-zsh."
-fi
-
-# 4. Nerd font
+# 2. Nerd font
 echo "---> Installing JetBrainsMono Nerd Font..."
 # fc-cache registers the font without a re-login.
 FONT_DIR="$HOME/.local/share/fonts/JetBrainsMono"
@@ -75,7 +52,7 @@ else
 fi
 rm -f "$FONT_TAR"
 
-# 5. Rust and Cargo utilities
+# 3. Rust and Cargo utilities
 echo "---> Installing Rust and Cargo utilities..."
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
@@ -89,7 +66,7 @@ else
     echo "!!! rustup failed; skipping the cargo installs."
 fi
 
-# 6. Eza Gruvbox theme
+# 4. Eza Gruvbox theme
 echo "---> Configuring the Eza Gruvbox theme..."
 # Link only on a good clone, so theme.yml never dangles.
 mkdir -p ~/.config/eza
@@ -99,7 +76,7 @@ else
     echo "!!! Eza themes clone failed; skipping the theme link."
 fi
 
-# 7. Gruvbox Plus icon pack
+# 5. Gruvbox Plus icon pack
 echo "---> Installing the Gruvbox icons..."
 # The clone stays in ~/.local/share; only its link goes in ~/.icons.
 ICON_SRC="$HOME/.local/share/gruvbox-plus-icon-pack"
@@ -110,33 +87,33 @@ else
     echo "!!! Gruvbox icons clone failed; skipping the icon link."
 fi
 
-# 8. Zed
+# 6. Zed
 echo "---> Installing Zed..."
 curl --proto '=https' --tlsv1.2 -fsSL https://zed.dev/install.sh | sh \
     || echo "!!! Zed install failed."
 
-# 9. Herdr
+# 7. Herdr
 echo "---> Installing Herdr..."
 curl --proto '=https' --tlsv1.2 -fsSL https://herdr.dev/install.sh | sh \
     || echo "!!! Herdr install failed."
 
-# 10. Antigravity CLI
+# 8. Antigravity CLI
 echo "---> Installing Antigravity CLI..."
 curl --proto '=https' --tlsv1.2 -fsSL https://antigravity.google/cli/install.sh | bash \
     || echo "!!! Antigravity CLI install failed."
 
-# 11. Claude Code CLI
+# 9. Claude Code CLI
 echo "---> Installing Claude Code CLI..."
 curl --proto '=https' --tlsv1.2 -fsSL https://claude.ai/install.sh | bash \
     || echo "!!! Claude Code CLI install failed."
 
-# 12. cliamp
+# 10. cliamp
 echo "---> Installing cliamp..."
 # Installs into ~/.local/bin, without root.
 curl --proto '=https' --tlsv1.2 -fsSL https://cliamp.stream/install.sh | sh \
     || echo "!!! cliamp install failed."
 
-# 13. Configs
+# 11. Configs
 echo "---> Copying configs into ~/.config..."
 # config/ mirrors ~/.config.
 if [[ -d "$REPO_ROOT/config" ]]; then
@@ -146,18 +123,18 @@ else
     echo "!!! SKIPPED: no config/ directory found at the repo root."
 fi
 
-# 14. Pueue daemon
+# 12. Pueue daemon
 echo "---> Enabling the Pueue daemon..."
-# Needs pueued (step 5) and its unit (step 13).
+# Needs pueued (step 3) and its unit (step 11).
 if have pueued; then
     systemctl --user daemon-reload
     systemctl --user enable --now pueued.service \
         || echo "!!! Pueue daemon failed to start."
 else
-    echo "!!! SKIPPED: pueued is not installed (step 5)."
+    echo "!!! SKIPPED: pueued is not installed (step 3)."
 fi
 
-# 15. Zsh config
+# 13. Zsh config
 echo "---> Installing ~/.zshrc..."
 # Replaces ~/.zshrc, keeping a differing one as ~/.zshrc.bak.
 if [[ -f "$REPO_ROOT/.zshrc" ]]; then
@@ -171,15 +148,15 @@ else
     echo "!!! SKIPPED: no .zshrc found at the repo root."
 fi
 
-# 16. TPM (Tmux Plugin Manager)
+# 14. TPM (Tmux Plugin Manager)
 echo "---> Installing the Tmux Plugin Manager..."
 # The path tmux.conf runs TPM from; plugins install with 'prefix + I'.
 clone https://github.com/tmux-plugins/tpm "$HOME/.config/tmux/plugins/tpm" \
     || echo "!!! TPM clone failed."
 
-# 17. Yazi flavor
+# 15. Yazi flavor
 echo "---> Installing the Yazi Gruvbox flavor..."
-# After step 13, which copies the theme.toml that selects this flavor.
+# Needs step 11's theme.toml, which picks this flavor.
 if have ya; then
     ya pkg add bennyyip/gruvbox-dark \
         || echo "!!! Yazi flavor install failed."
@@ -187,7 +164,7 @@ else
     echo "!!! SKIPPED: yazi is not installed."
 fi
 
-# 18. Ollama models
+# 16. Ollama models
 echo "---> Pulling Ollama models..."
 # Each pull is reported on its own; its progress goes to the terminal only.
 if have ollama; then
@@ -198,7 +175,7 @@ else
     echo "!!! SKIPPED: ollama is not installed (step 1)."
 fi
 
-# 19. Distrobox containers
+# 17. Distrobox containers
 echo "---> Creating the Debian and Ubuntu containers..."
 # Each container gets its own home folder.
 DISTROBOX_HOMES="$HOME/Documents/Distrobox"

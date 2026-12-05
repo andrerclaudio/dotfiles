@@ -4,7 +4,7 @@
 # -e: each step needs the one before it.
 set -euo pipefail
 
-SIZE_GIB=16
+SIZE_GIB=8
 MARGIN_GIB=10
 
 # 1. Check what is already there

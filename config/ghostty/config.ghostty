@@ -8,3 +8,4 @@ window-decoration = none
 shell-integration-features = no-cursor,sudo,no-title
 cursor-style = block
 window-padding-balance = true
+progress-style = false
