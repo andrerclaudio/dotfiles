@@ -150,7 +150,7 @@ fi
 
 # 14. TPM (Tmux Plugin Manager)
 echo "---> Installing the Tmux Plugin Manager..."
-# The path tmux.conf runs TPM from; plugins install with 'prefix + I'.
+# Path tmux.conf uses; 'prefix + I' installs plugins.
 clone https://github.com/tmux-plugins/tpm "$HOME/.config/tmux/plugins/tpm" \
     || echo "!!! TPM clone failed."
 
@@ -166,7 +166,7 @@ fi
 
 # 16. Ollama models
 echo "---> Pulling Ollama models..."
-# Each pull is reported on its own; its progress goes to the terminal only.
+# Pull progress goes to the terminal only.
 if have ollama; then
     for model in deepseek-r1:1.5b gemma3:1b qwen3-vl:4b; do
         ollama pull "$model" >&3 2>&4 || echo "!!! failed: $model"

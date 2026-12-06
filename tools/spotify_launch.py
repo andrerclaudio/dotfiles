@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
 
-"""Starts the Spotify snap, then re-sends its window class so Alt+Tab shows its icon.
-
-Spotify sets the class after its window opens, so GNOME misses it and shows a gear.
-desktop.sh installs this as ~/.local/bin/spotify-launch and points the launcher at it.
-"""
+"""Starts Spotify and re-sends its window class for Alt+Tab."""
 
 from __future__ import annotations
 

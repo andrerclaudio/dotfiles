@@ -1,5 +1,5 @@
 #!/bin/bash
-# Creates a persistent swap file at /swapfile on Btrfs; run as your user.
+# Creates /swapfile on Btrfs; run as your user.
 
 # -e: each step needs the one before it.
 set -euo pipefail
@@ -41,7 +41,7 @@ sudo restorecon -v /swapfile
 # 4. Enable it
 sudo swapon /swapfile
 
-# 5. Make it survive a reboot (nofail: a missing file never blocks boot)
+# 5. Mount it at boot (nofail if it's missing)
 if ! grep -q '^/swapfile ' /etc/fstab; then
     echo "---> Adding /swapfile to /etc/fstab..."
     sudo cp /etc/fstab /etc/fstab.bak

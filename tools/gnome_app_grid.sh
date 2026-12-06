@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Applies a GNOME app-grid layout (folders, order, dash); safe to re-run.
+# Applies the GNOME app-grid layout; safe to re-run.
 #   gnome_app_grid.sh               apply the layout
 #   gnome_app_grid.sh --dry-run     show what would change, touch nothing
 #   gnome_app_grid.sh --revert      restore the pre-script state
@@ -151,7 +151,7 @@ installed() {
     return 1
 }
 
-# Sets KEPT to the installed entries of a list, warning about the rest.
+# Sets KEPT to the list's installed entries.
 keep_installed() {
     local label=$1; shift
     local app

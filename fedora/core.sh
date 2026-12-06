@@ -69,8 +69,8 @@ remove_unwanted_defaults() {
     sudo dnf remove -y "${apps[@]}"
     sudo dnf autoremove -y
 
-    # Clear the LibreOffice group mark left behind.
-    sudo dnf group remove -y --no-packages libreoffice
+    # Clear the group marks left behind.
+    sudo dnf group remove -y --no-packages libreoffice firefox
 }
 
 install_flatpak_and_add_flathub() {

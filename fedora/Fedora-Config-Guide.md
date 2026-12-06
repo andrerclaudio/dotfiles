@@ -144,6 +144,10 @@
     *Its setup then asks about capture, search keys, agents, MCP, history
     import and sync, and signs you in.*
 
+    *Then compare `~/.atuin/config.toml` with the repo's `atuin/config.toml`.*
+
+    *Copy the repo's `atuin/themes/gruvbox.toml` into `~/.atuin/themes`.*
+
 8. Install the Snap apps:
 
     ```shell

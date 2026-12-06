@@ -41,7 +41,7 @@ rewrite_launcher() {
     ' "$LAUNCHER" "$LAUNCHER"
 }
 
-# Writes $LAUNCHER from rewrite_launcher's output, only if it changes.
+# Rewrites $LAUNCHER only if it changes.
 update_launcher() {
     TMP=$(mktemp)
     rewrite_launcher "$@" > "$TMP"

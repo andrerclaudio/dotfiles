@@ -144,7 +144,7 @@ set_snap_icons_style() {
 set_spotify_launcher() {
     banner "Fixing Spotify's Alt+Tab icon"
 
-    # Spotify sets its window class late, so Alt+Tab shows a gear; the wrapper re-sends it.
+    # Spotify sets its class late; the wrapper re-sends it.
     local src="/var/lib/snapd/desktop/applications/spotify_spotify.desktop"
     local launcher="$HOME/.local/share/applications/spotify_spotify.desktop"
     local wrapper="$HOME/.local/bin/spotify-launch"
