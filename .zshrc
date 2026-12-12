@@ -146,7 +146,7 @@ function ybuild() {
         return 1
     fi
     local dir=$1; shift
-    podman run -it --rm --name yocto-build --cpus=3 \
+    podman run -it --rm --name yocto-build \
         --userns=keep-id:uid=1000,gid=1000 --security-opt label=disable \
         --hostname buildserver \
         -v "$HOME/Yocto/:/home/builder/host" \
