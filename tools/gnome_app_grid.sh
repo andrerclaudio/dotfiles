@@ -27,7 +27,7 @@ FOLDERS=(
 
     "development|Development|
         pycharm_pycharm.desktop
-        nvim.desktop
+        org.neovim.nvim.desktop
         org.gnome.GHex.desktop
         Helix.desktop
         org.gnome.meld.desktop

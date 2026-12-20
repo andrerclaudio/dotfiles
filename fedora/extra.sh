@@ -59,8 +59,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 if [[ -f "$HOME/.cargo/env" ]]; then
     # shellcheck source=/dev/null
     source "$HOME/.cargo/env"
-    # --locked builds against the Cargo.lock each author published.
-    cargo install --locked tock dysk pueue leaf-markdown-viewer cargo-update \
+    cargo install tock dysk pueue leaf-markdown-viewer cargo-update \
         || echo "!!! cargo install failed."
 else
     echo "!!! rustup failed; skipping the cargo installs."
