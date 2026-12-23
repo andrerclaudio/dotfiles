@@ -83,7 +83,7 @@
 3. Install the Nvidia drivers (if needed) and restart:
 
     ```shell
-    sudo dnf install -y akmod-nvidia xorg-x11-drv-nvidia-cuda xorg-x11-drv-nvidia-cuda-libs nvidia-settings nvidia-persistenced nvidia-modprobe
+    sudo dnf install -y akmod-nvidia xorg-x11-drv-nvidia-cuda
     ```
 
     *Wait for the kernel module to finish building before rebooting, or you
@@ -141,8 +141,9 @@
     curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
     ```
 
-    *Its setup then asks about capture, search keys, agents, MCP, history
-    import and sync, and signs you in.*
+    *Its setup asks what to capture and where to sync, then signs you in.*
+
+    *Untick Threads if you don't want your AI agent sessions recorded.*
 
     *Then compare `~/.atuin/config.toml` with the repo's `atuin/config.toml`.*
 
@@ -165,6 +166,8 @@
     ```
 
     *The extensions it installs start after the reboot, with default settings.*
+
+    *It also replaces your app folders and dash.*
 
 ## Phase 2: Network settings
 

@@ -15,12 +15,6 @@ GIT_USER_EMAIL="andre.ribeiro.srs@gmail.com"
 
 init_stage "$HOME/fedora-setup-core.log"
 
-# Tools the later steps need.
-ensure_dnf_prereqs() {
-    banner "Installing prerequisites (dnf5-plugins, git)"
-    sudo dnf install -y dnf5-plugins git
-}
-
 configure_package_management() {
     banner "Setting DNF options"
 
@@ -155,8 +149,7 @@ generate_wallpapers() {
     # Pillow draws the PNGs.
     sudo dnf install -y python3-pillow
 
-    # Show only the summary line.
-    python3 "$REPO_ROOT/tools/colors_gruv.py" | tail -n 1 \
+    python3 "$REPO_ROOT/tools/colors_gruv.py" \
         || echo "!!! Wallpaper generation failed; see $LOG_FILE."
 }
 
@@ -176,7 +169,6 @@ add_serial_permissions() {
     echo "NOTE: group changes need a full logout or reboot."
 }
 
-ensure_dnf_prereqs
 configure_package_management
 add_rpm_fusion_repository
 remove_unwanted_defaults

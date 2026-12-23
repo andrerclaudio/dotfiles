@@ -17,7 +17,7 @@ To use these dotfiles:
 1. Clone this repository to your home directory:
    `git clone https://github.com/andrerclaudio/dotfiles.git ~/dotfiles`
 2. Review the files; the scripts remove some preinstalled apps and replace
-   `~/.zshrc` and files in `~/.config`.
+   `~/.zshrc`, files in `~/.config`, and your GNOME app folders and dash.
 3. Set your own name and email in `fedora/core.sh` (`GIT_USER_NAME`,
    `GIT_USER_EMAIL`); it writes them to your global git config.
 4. Follow `fedora/Fedora-Config-Guide.md`.

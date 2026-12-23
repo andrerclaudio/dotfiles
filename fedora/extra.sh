@@ -115,12 +115,8 @@ curl --proto '=https' --tlsv1.2 -fsSL https://cliamp.stream/install.sh | sh \
 # 11. Configs
 echo "---> Copying configs into ~/.config..."
 # config/ mirrors ~/.config.
-if [[ -d "$REPO_ROOT/config" ]]; then
-    mkdir -p "$HOME/.config"
-    cp -r "$REPO_ROOT/config/." "$HOME/.config/"
-else
-    echo "!!! SKIPPED: no config/ directory found at the repo root."
-fi
+mkdir -p "$HOME/.config"
+cp -r "$REPO_ROOT/config/." "$HOME/.config/"
 
 # 12. Pueue daemon
 echo "---> Enabling the Pueue daemon..."
@@ -136,16 +132,12 @@ fi
 # 13. Zsh config
 echo "---> Installing ~/.zshrc..."
 # Replaces ~/.zshrc, keeping a differing one as ~/.zshrc.bak.
-if [[ -f "$REPO_ROOT/.zshrc" ]]; then
-    if [[ -f "$HOME/.zshrc" ]] && ! cmp -s "$REPO_ROOT/.zshrc" "$HOME/.zshrc"; then
-        cp -f "$HOME/.zshrc" "$HOME/.zshrc.bak"
-        echo "     previous ~/.zshrc saved as ~/.zshrc.bak"
-    fi
-    cp -f "$REPO_ROOT/.zshrc" "$HOME/.zshrc"
-    echo "     installed $HOME/.zshrc"
-else
-    echo "!!! SKIPPED: no .zshrc found at the repo root."
+if [[ -f "$HOME/.zshrc" ]] && ! cmp -s "$REPO_ROOT/.zshrc" "$HOME/.zshrc"; then
+    cp -f "$HOME/.zshrc" "$HOME/.zshrc.bak"
+    echo "     previous ~/.zshrc saved as ~/.zshrc.bak"
 fi
+cp -f "$REPO_ROOT/.zshrc" "$HOME/.zshrc"
+echo "     installed $HOME/.zshrc"
 
 # 14. TPM (Tmux Plugin Manager)
 echo "---> Installing the Tmux Plugin Manager..."
