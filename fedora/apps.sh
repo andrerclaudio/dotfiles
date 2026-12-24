@@ -107,6 +107,7 @@ install_dnf_packages() {
         "gtk4-devel"
         "helix"
         "htop"
+        "intel-media-driver"
         "iperf3"
         "kitty"
         "lazygit"
