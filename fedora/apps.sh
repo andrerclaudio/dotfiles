@@ -11,6 +11,12 @@ source "$SCRIPT_DIR/lib.sh"
 
 init_stage "$HOME/fedora-setup-apps.log"
 
+clear_stale_priorities() {
+    banner "Clearing stale desktop priority settings"
+    # Files here override the session's CPU and memory priority.
+    sudo rm -rf /etc/systemd/system.control/user*
+}
+
 add_apps_repo() {
     banner "Adding third-party repositories"
 
@@ -237,6 +243,7 @@ enable_syncthing() {
     fi
 }
 
+clear_stale_priorities
 add_apps_repo
 install_dnf_packages
 install_flatpak_apps

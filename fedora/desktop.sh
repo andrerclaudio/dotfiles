@@ -114,6 +114,16 @@ set_default_apps() {
     banner "Setting default apps"
     xdg-settings set default-web-browser google-chrome.desktop
     xdg-mime default org.inkscape.Inkscape.desktop image/svg+xml
+    xdg-mime default org.gnome.Evince.desktop application/pdf
+    xdg-mime default org.videolan.VLC.desktop \
+        audio/{flac,mp4,mpeg,ogg,wav,webm,x-matroska} \
+        video/{3gpp,3gpp2,mp4,mpeg,ogg,quicktime,webm,x-matroska,x-msvideo}
+}
+
+disable_update_downloads() {
+    banner "Turning off GNOME Software's automatic downloads"
+    # update() in .zshrc handles updates.
+    gsettings set org.gnome.software download-updates false
 }
 
 set_snap_icons_style() {
@@ -170,6 +180,7 @@ install_extensions
 set_fonts_and_icons
 set_shortcuts
 set_default_apps
+disable_update_downloads
 set_snap_icons_style
 set_spotify_launcher
 set_app_grid
