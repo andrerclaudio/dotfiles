@@ -63,8 +63,8 @@
 
     *It also creates an 8 GiB swap file at `/swapfile`, used once zram is full.*
 
-    *And it writes one 1920x1080 PNG per muted Gruvbox color into `~/Pictures/Gruv`
-    (`tools/colors_gruv.py`), ready to pick as a wallpaper.*
+    *And it writes one 1920x1080 PNG per muted Gruvbox color into
+    `~/.local/share/backgrounds` (`tools/colors_gruv.py`), ready to pick in Settings.*
 
 2. Run the Apps script and restart:
 

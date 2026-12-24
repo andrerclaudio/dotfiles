@@ -144,7 +144,7 @@ configure_git_credentials() {
 }
 
 generate_wallpapers() {
-    banner "Writing the Gruvbox wallpapers"
+    banner "Writing the muted Gruvbox wallpapers"
 
     # Pillow draws the PNGs.
     sudo dnf install -y python3-pillow

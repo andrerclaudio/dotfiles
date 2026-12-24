@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-"""Writes solid Gruvbox wallpapers to ~/Pictures/Gruv."""
+"""Writes muted Gruvbox wallpapers to ~/.local/share/backgrounds."""
 
 from pathlib import Path
 
@@ -21,7 +21,7 @@ COLORS = [
 ]
 
 SIZE = (1920, 1080)
-OUT_DIR = Path.home() / "Pictures" / "Gruv"
+OUT_DIR = Path.home() / ".local" / "share" / "backgrounds"
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 for color in COLORS:
