@@ -61,7 +61,8 @@
 
     *The reboot applies your new `dialout` group membership.*
 
-    *It also creates an 8 GiB swap file at `/swapfile`, used once zram is full.*
+    *The script also creates an 8 GiB swap file at `/swapfile`, used once zram
+    is full.*
 
     *It runs `tools/colors_gruv.py`, which writes a 1920x1080 PNG of each muted
     Gruvbox color to `~/.local/share/backgrounds`, where Settings lists them.*

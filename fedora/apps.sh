@@ -69,7 +69,6 @@ install_dnf_packages() {
     local packages=(
         "0ad"
         "alacritty"
-        "alsa-lib-devel"
         "aria2"
         "asciiquarium"
         "bat"

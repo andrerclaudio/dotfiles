@@ -169,9 +169,3 @@ fi
 if (( $+commands[zoxide] )); then
     eval "$(zoxide init zsh --cmd cd)"
 fi
-
-# Auto-attach tmux on SSH login. Off so zoxide stays last.
-# if [[ -o interactive ]] && [[ -z "$TMUX" ]] && [[ -n "$SSH_CONNECTION" ]] \
-#    && (( $+commands[tmux] )); then
-#     tmux new-session -A -s "$USER"
-# fi

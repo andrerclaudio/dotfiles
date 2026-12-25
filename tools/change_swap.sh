@@ -38,7 +38,7 @@ sudo semanage fcontext -a -t swapfile_t '/swapfile' 2>/dev/null \
     || sudo semanage fcontext -m -t swapfile_t '/swapfile'
 sudo restorecon -v /swapfile
 
-# 4. Mount it at boot (nofail if it's missing)
+# 4. Add it to /etc/fstab (nofail if it's missing)
 if ! grep -q '^/swapfile ' /etc/fstab; then
     echo "---> Adding /swapfile to /etc/fstab..."
     sudo cp /etc/fstab /etc/fstab.bak
