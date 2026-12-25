@@ -5,9 +5,9 @@ Feel free to explore and adapt them for your own use.
 Layout:
 
 - `.zshrc`: installed into `~`.
-- `atuin/`: my Atuin config and theme, never installed. Atuin writes its own
-  config to `~/.atuin` at install time; compare it with this one by hand. The
-  theme goes in `~/.atuin/themes`.
+- `atuin/`: my Atuin config and theme, which the scripts don't install. Atuin
+  writes its own config to `~/.atuin` at install time, so compare the two by
+  hand. The theme goes in `~/.atuin/themes`.
 - `config/`: copied into `~/.config`.
 - `fedora/`: post-install scripts; see `fedora/Fedora-Config-Guide.md`.
 - `tools/`: helper scripts.

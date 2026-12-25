@@ -27,7 +27,7 @@ configure_package_management() {
 
 update_and_upgrade() {
     banner "Updating the system"
-    sudo dnf upgrade -y
+    sudo dnf upgrade -y || echo "!!! System upgrade failed; see $LOG_FILE."
 }
 
 remove_unwanted_defaults() {
@@ -80,7 +80,7 @@ install_snapd() {
     banner "Installing snapd"
     sudo dnf install -y snapd
 
-    # /snap is where classic snaps expect to find themselves.
+    # Classic snaps need the /snap path.
     [[ -e /snap ]] || sudo ln -s /var/lib/snapd/snap /snap
 }
 
@@ -109,7 +109,7 @@ add_rpm_fusion_repository() {
 tune_inotify_limit() {
     banner "Raising the inotify watch limit (VS Code, Syncthing)"
 
-    # A drop-in, kept apart from /etc/sysctl.conf.
+    # A drop-in leaves /etc/sysctl.conf alone.
     echo "fs.inotify.max_user_watches=524288" \
         | sudo tee /etc/sysctl.d/99-inotify.conf >/dev/null
 

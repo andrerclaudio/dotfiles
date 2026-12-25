@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Applies the GNOME app-grid layout; safe to re-run.
 #   gnome_app_grid.sh               apply the layout
-#   gnome_app_grid.sh --dry-run     show what would change, touch nothing
+#   gnome_app_grid.sh --dry-run     only show what would change
 #   gnome_app_grid.sh --revert      restore the pre-script state
 #   gnome_app_grid.sh --revert DIR  restore from a specific backup directory
 
@@ -226,7 +226,7 @@ apply() {
     say "Backing up current settings"
     backup
 
-    # Wipe the whole folder tree, stale and hand-made folders included.
+    # Clear every folder, hand-made ones too.
     say "Clearing existing folders"
     run dconf reset -f /org/gnome/desktop/app-folders/
 

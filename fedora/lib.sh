@@ -1,5 +1,5 @@
 #!/bin/bash
-# Shared helpers for the stage scripts; sourced, never run.
+# Helpers that the stage scripts source.
 
 banner() {
     echo "# -----------------------------------------------------------------------#"

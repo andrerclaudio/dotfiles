@@ -38,10 +38,7 @@ sudo semanage fcontext -a -t swapfile_t '/swapfile' 2>/dev/null \
     || sudo semanage fcontext -m -t swapfile_t '/swapfile'
 sudo restorecon -v /swapfile
 
-# 4. Enable it
-sudo swapon /swapfile
-
-# 5. Mount it at boot (nofail if it's missing)
+# 4. Mount it at boot (nofail if it's missing)
 if ! grep -q '^/swapfile ' /etc/fstab; then
     echo "---> Adding /swapfile to /etc/fstab..."
     sudo cp /etc/fstab /etc/fstab.bak
@@ -49,11 +46,10 @@ if ! grep -q '^/swapfile ' /etc/fstab; then
     sudo systemctl daemon-reload
 fi
 
-# 6. Confirm the fstab entry works
-sudo swapoff /swapfile
+# 5. Enable it from /etc/fstab
 sudo swapon -a
 if ! swapon --show=NAME --noheadings --raw | grep -qx /swapfile; then
-    echo "!!! /swapfile did not come back from /etc/fstab; check the entry."
+    echo "!!! /swapfile did not start from /etc/fstab; check the entry."
     exit 1
 fi
 

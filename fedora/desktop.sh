@@ -115,6 +115,7 @@ set_default_apps() {
     xdg-settings set default-web-browser google-chrome.desktop
     xdg-mime default org.inkscape.Inkscape.desktop image/svg+xml
     xdg-mime default org.gnome.Evince.desktop application/pdf
+    xdg-mime default com.microsoft.VSCode.desktop application/{json,xml} text/xml
     xdg-mime default org.videolan.VLC.desktop \
         audio/{flac,mp4,mpeg,ogg,wav,webm,x-matroska} \
         video/{3gpp,3gpp2,mp4,mpeg,ogg,quicktime,webm,x-matroska,x-msvideo}

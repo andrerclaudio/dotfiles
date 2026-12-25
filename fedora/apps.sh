@@ -43,8 +43,6 @@ EOF
     else
         echo "!!! Could not import the Microsoft key, so the VS Code repo was not added."
     fi
-
-    sudo dnf makecache
 }
 
 # Prints what dnf skipped, from the dnf log in $1.
@@ -119,7 +117,6 @@ install_dnf_packages() {
         "lazygit"
         "libadwaita-devel"
         "libavcodec-freeworld"
-        "libftdi"
         "libjaylink"
         "libusb1-devel"
         "libvorbis-devel"
@@ -134,6 +131,7 @@ install_dnf_packages() {
         "nodejs-npm"
         "openssl"
         "openssl-devel"
+        "papers-thumbnailer"       # PDF thumbnails in Files
         "papirus-icon-theme"
         "picocom"
         "pkgconf-pkg-config"
@@ -154,7 +152,6 @@ install_dnf_packages() {
         "tldr"
         "tmux"
         "tree"
-        "vim-common"
         "xdg-terminal-exec"        # set up in desktop.sh
         "xprop"
         "xxd"

@@ -49,13 +49,9 @@ alias my-ip="ip -c -h -s addr"
 alias e="eza -lbhHigaUm --git --group-directories-first --icons=auto --color-scale=all --colour=auto"
 alias zoom="tree -shaCL 2 --du"
 
-# bat without the pager.
+# bat without the pager, and man pages through bat.
 if (( $+commands[bat] )); then
     alias b="bat --paging=never"
-fi
-
-# Man pages through bat, in the BAT_THEME colors.
-if (( $+commands[bat] )); then
     export MANROFFOPT="-c"
     export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 fi
@@ -97,7 +93,7 @@ function update() {
     print -P "${hdr}🔌 Firmware${end}"
     if (( $+commands[fwupdmgr] )); then
         fwupdmgr refresh
-        fwupdmgr update
+        fwupdmgr update --no-reboot-check
     else
         print -P "${skip} fwupdmgr not installed"
     fi

@@ -59,12 +59,12 @@
     sudo reboot
     ```
 
-    *Reboot so the `dialout` group membership this script grants takes effect.*
+    *The reboot applies your new `dialout` group membership.*
 
     *It also creates an 8 GiB swap file at `/swapfile`, used once zram is full.*
 
-    *And it writes one 1920x1080 PNG per muted Gruvbox color into
-    `~/.local/share/backgrounds` (`tools/colors_gruv.py`), ready to pick in Settings.*
+    *It runs `tools/colors_gruv.py`, which writes a 1920x1080 PNG of each muted
+    Gruvbox color to `~/.local/share/backgrounds`, where Settings lists them.*
 
 2. Run the Apps script and restart:
 
