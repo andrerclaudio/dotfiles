@@ -155,6 +155,7 @@ install_dnf_packages() {
         "tmux"
         "tree"
         "vim-common"
+        "xdg-terminal-exec"        # set up in desktop.sh
         "xprop"
         "xxd"
         "yazi"

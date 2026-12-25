@@ -118,6 +118,8 @@ set_default_apps() {
     xdg-mime default org.videolan.VLC.desktop \
         audio/{flac,mp4,mpeg,ogg,wav,webm,x-matroska} \
         video/{3gpp,3gpp2,mp4,mpeg,ogg,quicktime,webm,x-matroska,x-msvideo}
+    # Terminal for launchers that need one.
+    echo com.mitchellh.ghostty.desktop > "$HOME/.config/xdg-terminals.list"
 }
 
 disable_update_downloads() {
