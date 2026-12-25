@@ -87,6 +87,21 @@ function update() {
         print -P "${skip} flatpak not installed"
     fi
 
+    print -P "${hdr}🎁 Snaps${end}"
+    if (( $+commands[snap] )); then
+        sudo snap refresh
+    else
+        print -P "${skip} snap not installed"
+    fi
+
+    print -P "${hdr}🔌 Firmware${end}"
+    if (( $+commands[fwupdmgr] )); then
+        fwupdmgr refresh
+        fwupdmgr update
+    else
+        print -P "${skip} fwupdmgr not installed"
+    fi
+
     print -P "${hdr}🦀 Rust toolchain${end}"
     if (( $+commands[rustup] )); then
         rustup update
@@ -137,21 +152,6 @@ function update() {
     fi
 
     print -P "\n%F{green}%B✨ Update run finished.%b%f\n"
-}
-
-# Yocto build in the yocto:latest container.
-function ybuild() {
-    if (( $# < 1 )); then
-        print -u2 "usage: ybuild <build-dir> [bitbake args]"
-        return 1
-    fi
-    local dir=$1; shift
-    podman run -it --rm --name yocto-build \
-        --userns=keep-id:uid=1000,gid=1000 --security-opt label=disable \
-        --hostname buildserver \
-        -v "$HOME/Yocto/:/home/builder/host" \
-        yocto:latest /bin/bash -lc \
-        "source layers/openembedded-core/oe-init-build-env $dir && bitbake ${*:-core-image-base}"
 }
 
 ## Tools

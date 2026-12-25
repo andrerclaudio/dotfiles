@@ -140,6 +140,7 @@ install_dnf_packages() {
         "podman-compose"
         "powerline-fonts"
         "python3-devel"
+        "python3-mypy"             # for VS Code's Mypy extension
         "python3-pip"
         "python3-tkinter"
         "qemu"
