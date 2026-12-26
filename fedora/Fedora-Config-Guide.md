@@ -101,8 +101,6 @@
     sudo reboot
     ```
 
-    *Do this before `extra.sh`, or the Ollama install fails.*
-
 4. Install Oh My Zsh and restart:
 
     ```shell
@@ -128,11 +126,7 @@
     sudo reboot
     ```
 
-    *Only its first step uses sudo.*
-
     *It replaces `~/.zshrc`, keeping the old one as `~/.zshrc.bak`.*
-
-    *The Ollama models are the slow step.*
 
     *The first `distrobox enter` of each container takes a few minutes.*
 

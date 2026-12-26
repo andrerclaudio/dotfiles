@@ -80,7 +80,7 @@ install_extensions() {
 # 'dconf dump /' format; unlisted keys stay as they are.
 set_fonts_and_icons() {
     banner "Setting the fonts and icon theme"
-    # Font from extra.sh step 2, icons from step 5.
+    # Font from extra.sh step 1, icons from step 4.
     dconf load / <<'EOF'
 [org/gnome/desktop/interface]
 document-font-name='JetBrainsMonoNL Nerd Font Mono 12'

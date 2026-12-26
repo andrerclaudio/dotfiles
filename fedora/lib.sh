@@ -34,14 +34,6 @@ start_sudo_keepalive() {
     SUDO_KEEPALIVE_PID=$!
 }
 
-# Stop the keepalive and clear the sudo ticket.
-drop_sudo() {
-    kill "$SUDO_KEEPALIVE_PID" 2>/dev/null
-    wait "$SUDO_KEEPALIVE_PID" 2>/dev/null
-    SUDO_KEEPALIVE_PID=
-    sudo -k
-}
-
 # Registered on EXIT by each stage.
 stage_cleanup() {
     [[ -n "${SUDO_KEEPALIVE_PID:-}" ]] && kill "$SUDO_KEEPALIVE_PID" 2>/dev/null
