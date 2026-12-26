@@ -162,8 +162,9 @@ add_serial_permissions() {
     if id -nG "$user_name" | grep -qw dialout; then
         echo "---> Already in dialout."
     else
-        sudo usermod -a -G dialout "$user_name"
-        echo "---> Added to dialout."
+        sudo usermod -a -G dialout "$user_name" \
+            && echo "---> Added to dialout." \
+            || echo "!!! Could not add $user_name to dialout."
     fi
 
     echo "NOTE: group changes need a full logout or reboot."
