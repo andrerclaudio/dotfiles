@@ -178,7 +178,6 @@ install_flatpak_apps() {
 
     # Alphabetized.
     local apps=(
-        "app.zen_browser.zen"
         "com.heroicgameslauncher.hgl"
         "com.jeffser.Pigment"
         "com.mattjakeman.ExtensionManager"

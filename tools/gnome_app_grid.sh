@@ -108,7 +108,6 @@ FOLDERS=(
 
 # Apps outside any folder, placed after the folders in this order.
 LOOSE=(
-    app.zen_browser.zen.desktop
     org.gnome.Nautilus.desktop
 )
 
